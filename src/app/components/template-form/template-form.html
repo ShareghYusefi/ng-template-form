@@ -1,0 +1,43 @@
+<!-- Angular provides a few directives to allow template driven forms via the FormsModule -->
+<!-- ngForm is used to track the value and validity of the form state. -->
+<!-- ngSubmit is a directive that Angular provides for form submission. We can use this to bind to an function in our component. -->
+<form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <!-- ngModel is a directive used to create a formControl. It is used to track the value and validity of the input field via the name attribute. -->
+    <input
+      ngModel
+      name="email"
+      type="email"
+      class="form-control"
+      id="email"
+      aria-describedby="emailHelp"
+    />
+    <div id="emailHelp" class="form-text">
+      We'll never share your email with anyone else.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input
+      ngModel
+      name="password"
+      type="password"
+      class="form-control"
+      id="password"
+    />
+  </div>
+  <div class="mb-3 form-check">
+    <input
+      ngModel
+      name="subscribe"
+      type="checkbox"
+      class="form-check-input"
+      id="newsletter"
+    />
+    <label class="form-check-label" for="newsletter">Check me out</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<pre>{{ loginForm.value | json }}</pre>
