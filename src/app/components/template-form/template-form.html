@@ -1,12 +1,12 @@
 <!-- Angular provides a few directives to allow template driven forms via the FormsModule -->
 <!-- ngForm is used to track the value and validity of the form state. -->
 <!-- ngSubmit is a directive that Angular provides for form submission. We can use this to bind to an function in our component. -->
-<form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+<form #loginForm="ngForm" (ngSubmit)="onSubmit()">
   <div class="mb-3">
     <label for="email" class="form-label">Email address</label>
     <!-- ngModel is a directive used to create a formControl. It is used to track the value and validity of the input field via the name attribute. -->
     <input
-      ngModel
+      [(ngModel)]="person.email"
       name="email"
       type="email"
       class="form-control"
@@ -20,7 +20,7 @@
   <div class="mb-3">
     <label for="password" class="form-label">Password</label>
     <input
-      ngModel
+      [(ngModel)]="person.password"
       name="password"
       type="password"
       class="form-control"
@@ -29,7 +29,7 @@
   </div>
   <div class="mb-3 form-check">
     <input
-      ngModel
+      [(ngModel)]="person.subscribe"
       name="subscribe"
       type="checkbox"
       class="form-check-input"

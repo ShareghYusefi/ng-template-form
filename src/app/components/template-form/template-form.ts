@@ -7,7 +7,13 @@ import { Component } from '@angular/core';
   styleUrl: './template-form.css',
 })
 export class TemplateForm {
-  onSubmit(form: any) {
-    console.log('Form submitted', form.value);
+  person = {
+    email: '',
+    password: '',
+    subscribe: false,
+  };
+
+  onSubmit() {
+    console.log('Form submitted', this.person);
   }
 }
